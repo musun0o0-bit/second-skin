@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Second Skin of Things</title>
+<meta name="description" content="THE SECOND SKIN OF THINGS — 사물은 왜 다시 덮이는가. 개념 연대기, 원고, 참고문헌.">
+
+<style>
+:root{color-scheme:light;}
+body.th-ms{--ink:#7ee000;--g:#91e526;--g2:#7ee000;--faint:#cbf399;--rule:#b2ec66;--dim:#e5f9cc}
+body.th-refs{--ink:#7a3dff;--g:#8e5aff;--g2:#7a3dff;--faint:#cab1ff;--rule:#af8bff;--dim:#e4d8ff}
+header,header *,footer{transition:color .4s}
+:root{--bg:#ffffff;--ink:#808080;--g:#939393;--g2:#808080;--faint:#cccccc;--rule:#b3b3b3;--dim:#e6e6e6;--f:"SD Gothic Neo1","Sandoll GothicNeo1","SandollGothicNeo1","산돌고딕Neo1","Apple SD Gothic Neo","AppleSDGothicNeo-Regular",Pretendard,"Noto Sans KR",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:400 12px/1.6 var(--f);-webkit-font-smoothing:antialiased;min-height:100vh;display:grid;grid-template-rows:auto 1fr auto}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:20px 24px}
+header .l{color:var(--g2);display:flex;gap:6px;align-items:center}
+header .c{color:var(--ink)}
+header .r{justify-self:end;color:var(--faint);display:flex;gap:8px}header .r button{color:var(--g2)}header .r button.cur{color:var(--ink)}
+header button:hover{color:var(--ink)}
+
+.view{display:none;align-self:center;justify-self:center;width:min(640px,calc(100vw - 40px));padding:40px 0}
+#concepts{width:100%;justify-self:stretch;position:relative}
+#list{width:min(580px,calc(100vw - 40px));margin-left:calc(50% - min(290px,50vw - 20px));transition:margin-left .8s cubic-bezier(.22,.7,.18,1)}
+#concepts.split #list{margin-left:max(28px,5vw)}
+#net{position:fixed;top:64px;bottom:0;right:0;width:calc(100vw - min(580px,100vw) - max(28px,5vw) - 2vw);opacity:0;transform:translateX(40px);transition:opacity .6s ease .15s,transform .8s cubic-bezier(.22,.7,.18,1);pointer-events:none}
+#concepts.split #net{opacity:1;transform:none;pointer-events:auto}
+#net svg{width:100%;height:100%;display:block}
+#net .nd{cursor:pointer}#net .nd text{transition:fill .25s}#net .nd:hover text{fill:var(--ink)}
+#net .nd:focus{outline:none}#net .nd:focus-visible text{text-decoration:underline}
+body.split-on footer{padding-right:calc(100vw - min(580px,100vw) - 2*max(28px,5vw));transition:padding .8s}
+@media(max-width:980px){#concepts.split #list{margin-left:calc(50% - min(290px,50vw - 20px))}#net{display:none}}
+.view.on{display:block;animation:in .5s ease both}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* list */
+.row{display:block;width:100%;color:var(--g);transition:color .25s}
+.row .ln{display:flex;align-items:center;gap:14px;padding:7px 0}
+.row .nm{display:flex;align-items:center;gap:9px;white-space:nowrap}
+.row .nm svg{width:6px;height:6px;fill:currentColor;opacity:.55;flex:none}
+.row .ru{flex:1;position:relative;height:16px;display:flex;align-items:center;justify-content:center}
+.row .ru::before{content:"";position:absolute;left:0;right:0;top:50%;height:.5px;background:var(--rule);transition:background .25s}
+.row .rel{position:relative;background:var(--bg);padding:0 10px;font-size:11px;color:var(--g2);opacity:0;transition:opacity .3s}
+.row .src{white-space:nowrap;text-align:right}
+.row:hover,.row:focus-visible{color:var(--ink)}
+.list.has .row{color:var(--faint)}
+.list.has .row .ru::before{background:var(--dim)}
+.list.has .row.near{color:var(--g2)}
+.list.has .row.near .ru::before{background:var(--rule)}
+.list.has .row.near .rel{opacity:1}
+.list.has .row.on,.list.has .row:hover{color:var(--ink)}
+.list.has .row.on .ru::before{background:var(--ink)}
+.dt{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.dt>div{overflow:hidden}
+.row.on .dt{grid-template-rows:1fr}
+.dt p{margin:0;max-width:46em;color:var(--g2);line-height:1.9;word-break:keep-all;text-align:left}
+.dt p:first-child{padding-top:6px;color:var(--ink)}
+.dt p:last-child{padding-bottom:18px}
+.dt .en{color:var(--g)}
+.dt .ref{font-size:11px;color:var(--g);line-height:1.7;padding-left:1.6em;text-indent:-1.6em}
+.dt .cite{padding-top:8px;color:var(--g2);font-size:11px}
+.grp{display:flex;gap:12px;font-size:11px;color:var(--faint);padding:30px 0 6px;transition:opacity .3s}.grp:first-child{padding-top:0}.grp span{color:var(--rule)}
+.list.has .grp{opacity:.6}
+
+/* manuscript */
+#rlist .row .src{color:inherit;max-width:62%;overflow:hidden;text-overflow:ellipsis}
+#rlist .dt .cx{display:flex;flex-wrap:wrap;gap:4px 14px;padding-bottom:18px}#rlist .dt .cx button{color:var(--g2);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}#rlist .dt .cx button:hover{color:var(--ink)}
+#ms{counter-reset:sec}#ms h2::before{content:counter(sec,decimal-leading-zero);counter-increment:sec;color:var(--faint);margin-right:14px}
+#ms.view{width:min(600px,calc(100vw - 40px))}#ms p{max-width:none}
+#ms h2{font:400 12px var(--f);color:var(--ink);margin:44px 0 14px}
+#ms h2:first-child{margin-top:0}
+#ms p{margin:0 0 16px;color:var(--g);line-height:2.05;word-break:keep-all}
+#ms .k{color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:var(--rule);text-decoration-thickness:.5px;text-underline-offset:4px;font-weight:400}
+#ms .k:hover{text-decoration-color:var(--ink)}
+
+
+/* home (emboss) */
+#scene{position:fixed;inset:0;z-index:20;overflow:hidden;background:#fff;color:var(--ink);transition:opacity .5s ease,visibility .5s;display:grid;place-items:center;user-select:none}
+#scene.off{opacity:0;visibility:hidden;pointer-events:none}
+#scene .stage{width:min(1180px,calc(100vw - 48px));}
+#emb{position:relative;width:100%;aspect-ratio:1344/620;background:#fff;touch-action:pan-y}
+#emb canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s}
+#emb .pn{position:absolute;top:16%;height:68%;border-radius:4px;cursor:pointer}
+#scene .hud.tc{font-size:13px;font-weight:600;letter-spacing:-.005em}#q{display:inline-block;transition:opacity .38s ease,filter .38s ease,transform .38s ease,color .3s}#q.swap{opacity:0;filter:blur(3px);transform:translateY(-4px)}
+#emb .pn:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+#emb.nogl .pn{background:#f3f1ec}
+#scene .hud{position:absolute;font-size:12px;color:var(--g2);display:flex;gap:8px;align-items:center}
+#scene .hud.tl{left:24px;top:20px}#scene .hud.tc{left:50%;top:20px;transform:translateX(-50%);color:var(--ink)}#scene .hud.br{right:24px;bottom:22px;color:var(--g2);font-variant-numeric:tabular-nums}
+@media(max-width:640px){#scene .hud.tc{display:none}}
+.vinyl{position:absolute;z-index:6;pointer-events:none;border-radius:7px;background:linear-gradient(118deg,rgba(255,255,255,0) 18%,rgba(255,255,255,.5) 30%,rgba(255,255,255,.07) 41%,rgba(255,255,255,0) 58%,rgba(255,255,255,.3) 71%,rgba(255,255,255,.04) 80%),rgba(232,240,245,.16);-webkit-backdrop-filter:blur(1.3px) saturate(1.15) brightness(1.05);backdrop-filter:blur(1.3px) saturate(1.15) brightness(1.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 0 22px rgba(255,255,255,.22),0 10px 22px -14px rgba(40,30,20,.5)}
+.vinyl::before{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(31deg,transparent 0 26px,rgba(255,255,255,.2) 27px,transparent 29px),repeating-linear-gradient(-58deg,transparent 0 41px,rgba(255,255,255,.14) 42px,transparent 44px);opacity:.35}
+.vinyl::after{content:"";position:absolute;right:0;bottom:0;width:min(18px,30%);height:min(18px,30%);border-radius:0 0 7px 0;background:linear-gradient(135deg,transparent 50%,rgba(255,255,255,.55) 50%);box-shadow:-1px -1px 3px rgba(0,0,0,.06)}
+.vinyl.drawing{box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),0 0 0 .5px rgba(80,80,80,.25)}
+.vinyl.drawing::after{display:none}
+.vinyl.set{animation:settle .45s cubic-bezier(.2,.8,.2,1),vfade 4.4s cubic-bezier(.5,0,.75,1) .4s forwards}
+@keyframes vfade{to{opacity:0}}
+@keyframes settle{0%{transform:scale(1.03)}100%{transform:none}}
+.hud{position:absolute;display:flex;align-items:center;gap:8px;font-size:12px;z-index:2}
+
+footer{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 26px;font-size:11px}
+footer .tile{width:38px;height:38px;margin-bottom:8px;background:var(--faint) center/cover no-repeat;transform:rotate(-4deg);transition:transform .5s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 6px 8px rgba(0,0,0,.08))}footer .tile:hover{transform:rotate(0) scale(1.06)}
+footer .b{color:var(--rule)}
+@media(max-width:560px){.row .ln{flex-wrap:wrap;gap:2px 10px}.row .ru{display:none}.row .src{width:100%;text-align:left;padding-left:15px}.near .src::before{content:attr(data-rel) " · "}header{padding:16px}}
+</style>
+</head>
+<body>
+<section id="scene" aria-label="처음 화면">
+<span class="hud tl">The second skin of things</span>
+<span class="hud tc"><span id="q" aria-live="off"></span></span>
+<div class="stage">
+<div id="emb"><button class="pn" type="button" data-go="list" style="left:2%;width:31.3%" aria-label="개념 연대기"></button><button class="pn" type="button" data-go="ms" style="left:34.7%;width:30.6%" aria-label="원고"></button><button class="pn" type="button" data-go="refs" style="left:66.7%;width:31.3%" aria-label="참고문헌"></button></div>
+</div>
+<span class="hud br" id="clock"></span>
+</section>
+<header>
+<button class="l" id="home" type="button">↰ 처음</button>
+<span class="c" id="title">개념 연대기</span>
+<nav class="r" id="nav"><button type="button" data-v="concepts">개념</button><span>·</span><button type="button" data-v="ms">원고</button><span>·</span><button type="button" data-v="refs">문헌</button></nav>
+</header>
+
+<main style="display:grid">
+<section class="view on" id="concepts" aria-label="개념 연대기"><div class="list" id="list"></div><div id="net" aria-label="선택한 개념의 연결망"><svg id="nsvg"></svg></div></section>
+<section class="view" id="ms" aria-label="원고"><section id="txt">
+<h2>덮는 쪽과 덮이는 쪽</h2>
+<p>사람들은 이미 제 기능을 하는 물건을 다시 <b class="k" data-k="cover" tabindex="0">덮는다</b>. 휴대폰에 케이스를 씌우고, 노트북에 보호 필름을 붙이고, 새 차 시트의 비닐을 한동안 떼지 않는다. 이 연구는 사용 단계에서 사용자가 사물 위에 덧씌우는 이 층을 <b class="k" data-k="skin" tabindex="0">두 번째 표피</b>라 부른다.</p>
+<p>두 번째 표피가 얹히는 면은 <b class="k" data-k="substrate" tabindex="0">바탕</b>이다. 바탕은 손대지 않은 원래 상태를 뜻하지 않는다. 오히려 덮는 행위가 바탕을 지킬 만한 것으로 만든다. 표면 아래에 남는 층은 <b class="k" data-k="dermis" tabindex="0">진피</b>에 빗댈 수 있으나, 이는 설명을 위한 비유일 뿐 분석 용어로 쓰지 않는다.</p>
+<h2>흔적과 상태</h2>
+<p>쓰는 동안 바탕에는 긁힘, 변색, 마모가 생긴다. 이 연구는 이를 가치 판단 없이 <b class="k" data-k="trace" tabindex="0">흔적</b>이라 부른다. 흔적 자체와, 사람들이 그것을 부르는 방식이 함께 <b class="k" data-k="condition" tabindex="0">바탕의 상태</b>를 이룬다.</p>
+<p>'미개봉', 'S급', '생활 기스'처럼 상태의 이름은 대개 시장이 붙이고, 그 기준에는 손대지 않은 새것이 지닌 <b class="k" data-k="newness" tabindex="0">새로움 가치</b>가 있다. 교환 가능한 상품이 하나뿐인 내 물건이 되어 가는 과정은 <b class="k" data-k="commod" tabindex="0">상품화와 단일화</b>의 관점에서 설명할 수 있다.</p>
+<h2>같은 흔적, 다른 이름</h2>
+<p>같은 흔적도 손상이 아니라 아끼는 변화로 받아들여질 때 <b class="k" data-k="patina" tabindex="0">patina</b>가 된다. 시간이 남긴 가시적 흔적에서 비롯되는 <b class="k" data-k="age" tabindex="0">연령 가치</b>가 그 이론적 근거이며, 하나뿐인 원본이 지니는 <b class="k" data-k="aura" tabindex="0">아우라</b> 역시 이와 맞닿아 있다.</p>
+<h2>두 마음</h2>
+<p>흔적을 대하는 마음은 둘로 갈린다. 흔적을 막고 새것의 상태를 지키려는 <b class="k" data-k="cling" tabindex="0">집착</b>과, 흔적까지 물건의 일부로 받아들이는 <b class="k" data-k="attach" tabindex="0">애착</b>이다.</p>
+<p>애착에는 오래 함께하며 흠까지 감싸게 된 <b class="k" data-k="jeong" tabindex="0">정</b>, 물려받아 쉽게 내줄 수 없는 <b class="k" data-k="inal" tabindex="0">양도 불가능한 소유물</b>, 곁에 두면 마음이 놓이는 <b class="k" data-k="trans" tabindex="0">전이 대상</b>이 있다. 집착에는 잃을까 염려하는 <b class="k" data-k="poss" tabindex="0">소유욕</b>과, 가진 것으로 자신을 규정하는 <b class="k" data-k="having" tabindex="0">소유 양식</b>이 있다.</p>
+<h2>기원</h2>
+<p>사람들은 자신이 왜 그 물건을 아끼는지 쉽게 설명하지 못한다. 그래서 이 연구는 이유를 묻는 대신, 그 마음이 어디에서 비롯되었는지 함께 더듬어 보는 <b class="k" data-k="origin" tabindex="0">기원 들여다보기</b>를 택한다. 상태를 부르는 말을 시장이 아니라 사용자 스스로 찾는 과정이다.</p>
+</section></section>
+<section class="view" id="refs" aria-label="참고문헌"><div class="list" id="rlist"></div></section>
+</main>
+
+<footer>
+<span class="tile" id="tile" role="img" aria-label="석고 조각"></span>
+<span class="b">The second skin of things</span>
+</footer>
+
+<script>
+{
+const MK={self:'M1 1H9V9H1Z',borrow:'M0 1.5H10V4H0ZM0 6H10V8.5H0Z',cling:'M5 .6L9.6 9.2H.4Z',attach:'M1 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0Z',act:'M5 .4L9.6 3.8L7.8 9.4H2.2L.4 3.8Z'};
+const N=[
+{id:'cover',l:'덮기',en:'covering',k:'self',s:'본 연구',d:'이미 제 기능을 하는 사물에 사용자가 다시 덮개를 더하는 행위. 케이스, 보호 필름, 커버, 떼지 않은 포장 비닐이 이에 속한다.',r:'연구의 출발점이다. "사물은 왜 다시 덮이는가"라는 질문이 이 행위에서 시작된다.'},
+{id:'skin',l:'두 번째 표피',en:'second skin',k:'self',s:'본 연구',d:'사용 단계에서 사용자가 사물 위에 덧씌우는 층. 제조 단계의 마감은 사물의 일부로 보고, 떼지 않기로 한 출고 필름은 그 선택의 순간부터 두 번째 표피로 본다.',r:'덮는 쪽을 가리키는 중심 개념이며, 연구의 이름이 되었다.'},
+{id:'substrate',l:'바탕',en:'substrate',k:'self',s:'본 연구',d:'두 번째 표피가 얹히는 사물의 면. 본래의 순수한 상태를 전제하지 않으며, 덮는 행위가 오히려 그것을 지킬 만한 것으로 만든다고 본다.',r:'덮이는 쪽을 가리킨다. \'원래 상태\'나 \'기준 상태\'라는 표현을 대신한다.'},
+{id:'dermis',l:'진피',en:'dermis',k:'self',s:'본 연구 · 비유',d:'바탕 아래에 남는 층을 설명하기 위한 비유.',r:'바탕을 설명할 때만 보조적으로 쓰며, 분석 용어로 쓰지 않는다.'},
+{id:'trace',l:'흔적',en:'trace',k:'self',s:'본 연구',d:'긁힘, 변색, 마모, 오염처럼 사용 중 바탕에 생기는 변화. 가치 판단을 담지 않은 중립적 명칭이다.',r:'손상과 patina로 갈라지기 이전의 변화를 중립적으로 가리킨다.'},
+{id:'condition',l:'바탕의 상태',en:'condition',k:'self',s:'본 연구',d:'흔적과, 사람들이 그 흔적을 부르는 방식을 함께 이르는 말. 사람들의 말과 행동을 통해 확인한다.',r:'연구가 들여다보는 판단의 대상이다. 상태의 이름은 대개 시장이 붙인다(미개봉, S급, 생활 기스).'},
+{id:'newness',l:'새로움 가치',en:'newness value',k:'borrow',s:'Riegl (1903) · Baudrillard (1968)',d:'손대지 않은 새것의 완결된 모습에서 비롯되는 가치.',r:'덮기가 지키려는 가치이자 시장이 상태를 매기는 기준이다. 연령 가치와 대립한다.',ref:['Riegl, A. (1903). Der moderne Denkmalkultus: Sein Wesen und seine Entstehung.','Baudrillard, J. (1968). Le système des objets. Gallimard.']},
+{id:'commod',l:'상품화와 단일화',en:'commoditization / singularization',k:'borrow',s:'Kopytoff (1986)',d:'사물이 교환 가능한 상품의 지위와, 대체할 수 없는 단 하나의 지위 사이를 오가는 과정.',r:'시장의 이름이 붙은 물건이 \'내 물건\'이 되어 가는 경로를 설명한다.',ref:['Kopytoff, I. (1986). The cultural biography of things: Commoditization as process. In A. Appadurai (Ed.), The social life of things (pp. 64–91). Cambridge University Press.']},
+{id:'patina',l:'patina',en:'patina',k:'borrow',s:'Lilley et al. (2019)',d:'사용의 흔적이 손상이 아니라 가치 있는 변화로 받아들여진 표면.',r:'같은 흔적이 다르게 불리는 지점이며, 애착이 표면에 드러나는 방식이다.',ref:['Lilley, D., Bridgens, B., Davies, A., & Holstov, A. (2019). Ageing (dis)gracefully: Enabling designers to understand material change. Journal of Cleaner Production, 220, 417–430.']},
+{id:'age',l:'연령 가치',en:'age value',k:'borrow',s:'Riegl (1903)',d:'시간이 남긴 가시적 흔적에서 비롯되는 가치.',r:'patina를 가치로 읽을 수 있게 하는 이론적 근거다.',ref:['Riegl, A. (1903). Der moderne Denkmalkultus: Sein Wesen und seine Entstehung.']},
+{id:'aura',l:'아우라',en:'aura',k:'borrow',s:'Benjamin (1936)',d:'지금 여기에 하나뿐인 원본이 지니는 고유한 현존과 권위.',r:'시간이 쌓인 물건이 대체될 수 없는 이유와 맞닿아 있다.',ref:['Benjamin, W. (1936). Das Kunstwerk im Zeitalter seiner technischen Reproduzierbarkeit.']},
+{id:'cling',l:'집착',en:'clinging',k:'cling',s:'본 연구',d:'흔적이 생기지 않도록 막고 새것의 상태를 지키려는 마음.',r:'흔적을 대하는 두 마음 가운데 하나로, 덮기로 이어진다.'},
+{id:'attach',l:'애착',en:'attachment',k:'attach',s:'본 연구',d:'흔적까지 그 물건의 일부로 받아들이는 마음.',r:'흔적을 대하는 두 마음 가운데 하나로, patina로 드러난다.'},
+{id:'jeong',l:'정',en:'jeong',k:'attach',s:'최상진 (2000)',d:'오랜 시간 함께하며 쌓인, 흠까지 감싸 안는 정서적 유대. 본래 한국인의 대인관계를 설명하는 개념이다.',r:'애착의 한 유형이다. 사물과의 관계로 옮겨 쓰는 것은 본 연구의 해석이다.',ref:['최상진 (2000). 『한국인 심리학』. 중앙대학교 출판부.']},
+{id:'inal',l:'양도 불가능한 소유물',en:'inalienable possession',k:'attach',s:'Mauss (1925) · Weiner (1992)',d:'주고받을 수 있어도 끝내 소유자와 분리되지 않는 물건. 정체성과 계보가 깃든 소유물을 가리킨다.',r:'애착의 한 유형으로, 물려받은 물건에서 두드러진다.',ref:['Mauss, M. (1925). Essai sur le don.','Weiner, A. B. (1992). Inalienable possessions: The paradox of keeping-while-giving. University of California Press.']},
+{id:'trans',l:'전이 대상',en:'transitional object',k:'attach',s:'Winnicott (1953)',d:'불안한 상황에서 곁에 두어 안정을 얻는 대상. 어린아이의 담요나 인형이 대표적이다.',r:'애착의 한 유형으로, 곁에 두면 마음이 놓이는 물건에 해당한다.',ref:['Winnicott, D. W. (1953). Transitional objects and transitional phenomena. International Journal of Psycho-Analysis, 34, 89–97.']},
+{id:'poss',l:'소유욕',en:'possessiveness',k:'cling',s:'Belk (1985)',d:'소유물을 잃을까 염려하고 그에 대한 통제를 유지하려는 성향.',r:'집착의 한 유형이다.',ref:['Belk, R. W. (1985). Materialism: Trait aspects of living in the material world. Journal of Consumer Research, 12(3), 265–280.']},
+{id:'having',l:'소유 양식',en:'having mode',k:'cling',s:'Fromm (1976)',d:'무엇을 가졌는가로 자신을 규정하는 삶의 방식. 존재 양식과 대비된다.',r:'집착의 한 유형이다. 가진 것을 잃으면 자신도 흔들린다.',ref:['Fromm, E. (1976). To have or to be? Harper & Row.']},
+{id:'origin',l:'기원 들여다보기',en:'tracing origins',k:'act',s:'본 연구',d:'애착의 이유를 묻는 대신, 그 마음이 어디에서 비롯되었는지를 함께 더듬어 보는 방법.',r:'상태를 부르는 말을 시장이 아닌 사용자가 스스로 찾게 하는 연구의 실천이다.'}
+];
+const E=[['cover','skin','만든다'],['skin','substrate','위에 얹힌다'],['dermis','substrate','비유한다'],['trace','substrate','위에 생긴다'],['trace','condition','이룬다'],['newness','condition','기준이 된다'],['commod','condition','설명한다'],['trace','patina','받아들여지면'],['age','patina','근거가 된다'],['aura','patina','닿아 있다'],['newness','age','맞선다'],['cling','cover','덮게 한다'],['cling','newness','지키려 한다'],['attach','trace','받아들인다'],['patina','attach','드러낸다'],['jeong','attach','유형'],['inal','attach','유형'],['trans','attach','유형'],['poss','cling','유형'],['having','cling','유형'],['cling','attach','갈라진다'],['origin','attach','기원을 묻는다'],['origin','condition','부르는 말을 되찾는다']];
+
+const by=Object.fromEntries(N.map(n=>[n.id,n]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const nb=id=>E.filter(e=>e[0]===id||e[1]===id);
+const other=(e,id)=>e[0]===id?e[1]:e[0];
+const list=document.getElementById('list');
+
+const GRP={cover:'덮는 쪽과 덮이는 쪽',trace:'흔적과 상태',patina:'같은 흔적, 다른 이름',cling:'두 마음',origin:'기원'};let gi=0;
+list.innerHTML=N.map(n=>`${GRP[n.id]?`<div class="grp"><span>${String(++gi).padStart(2,'0')}</span>${esc(GRP[n.id])}</div>`:''}<div class="row" data-id="${n.id}"><button class="ln" type="button" aria-expanded="false" style="width:100%"><span class="nm"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="${MK[n.k]}"/></svg>${esc(n.l)}</span><span class="ru"><span class="rel"></span></span><span class="src">${esc(n.en)}</span></button><div class="dt"><div><p>${esc(n.d)}</p><p>${esc(n.r)}</p>${n.ref?`<p class="cite">${esc(n.s)}</p>`+n.ref.map(r=>`<p class="ref">${esc(r)}</p>`).join(''):''}</div></div></div>`).join('');
+
+/* network (right) */
+const FONT='"SD Gothic Neo1","Sandoll GothicNeo1","SandollGothicNeo1","산돌고딕Neo1","Apple SD Gothic Neo","AppleSDGothicNeo-Regular",Pretendard,"Noto Sans KR",sans-serif';
+const NS='http://www.w3.org/2000/svg',mkS=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e};
+const nsvg=document.getElementById('nsvg'),gl=mkS('g',{}),gt=mkS('g',{}),gn=mkS('g',{});nsvg.append(gl,gt,gn);
+const NP={};
+N.forEach(n=>{const g=mkS('g',{class:'nd',tabindex:'0',role:'button','aria-label':n.l});
+ const m=mkS('path',{d:MK[n.k],fill:'currentColor'});const tx=mkS('text',{'font-size':'12','font-family':FONT,fill:'#939393','dominant-baseline':'middle'});tx.textContent=n.l;g.append(m,tx);
+ g.style.color='#b3b3b3';g.addEventListener('click',()=>sel(n.id,true));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sel(n.id,true)}});gn.appendChild(g);
+ NP[n.id]={g,m,tx,x:0,y:0,o:0,tx_:0,ty:0,to:0,ring:0,fs:12,tfs:12,ph:Math.random()*6}});
+const NL=E.map(e=>{const ln=mkS('line',{stroke:'#b3b3b3','stroke-width':'.5'});const lb=mkS('text',{'font-size':'11',fill:'#808080','text-anchor':'middle','dominant-baseline':'middle',stroke:'#fff','stroke-width':'6','paint-order':'stroke','font-family':FONT});lb.textContent=e[2];gl.appendChild(ln);gt.appendChild(lb);return{e,ln,lb,o:0,to:0,lo:0,tlo:0}});
+let NW=600,NH=600,netPlaced=false;
+function drawNet(){
+ const r=nsvg.getBoundingClientRect();if(r.width){NW=r.width;NH=r.height}
+ const cx=NW/2,cy=NH*.46;
+ if(!netPlaced){N.forEach(n=>{NP[n.id].x=cx;NP[n.id].y=cy});netPlaced=true}
+ N.forEach(n=>{const p=NP[n.id];p.to=0;p.ring=0;p.tfs=12;p.tx_=cx;p.ty=cy});
+ NL.forEach(l=>{l.to=0;l.tlo=0});
+ if(!cur)return;
+ const first=[...new Set(nb(cur).map(e=>other(e,cur)))];
+ const second=[...new Set(first.flatMap(id=>nb(id).map(e=>other(e,id))))].filter(id=>id!==cur&&!first.includes(id));
+ const c=NP[cur];c.to=1;c.ring=3;c.tfs=15;
+ const R1=Math.min(NW*.33,NH*.34),R2=Math.min(NW*.46,NH*.46);
+ first.forEach((id,i)=>{const a=-Math.PI/2+i*2*Math.PI/first.length;const p=NP[id];p.tx_=cx+Math.cos(a)*R1;p.ty=cy+Math.sin(a)*R1*.92;p.to=1;p.ring=1});
+ second.forEach((id,i)=>{const a=-Math.PI/2+(i+.5)*2*Math.PI/Math.max(1,second.length);const p=NP[id];p.tx_=cx+Math.cos(a)*R2;p.ty=cy+Math.sin(a)*R2*.9;p.to=1;p.ring=2;p.tfs=11});
+ NL.forEach(l=>{const[a,b]=l.e;if(a===cur||b===cur){l.to=1;l.tlo=1}else if((NP[a].ring===1&&NP[b].ring===2)||(NP[b].ring===1&&NP[a].ring===2)){l.to=.3}});
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)N.forEach(n=>{const p=NP[n.id];p.x=p.tx_;p.y=p.ty;p.o=p.to;p.fs=p.tfs});
+}
+const tw=t=>{try{return t.getComputedTextLength()}catch(e){return 60}};
+function netFrame(t){
+ const k=.075;
+ N.forEach(n=>{const p=NP[n.id];p.x+=(p.tx_-p.x)*k;p.y+=(p.ty-p.y)*k;p.o+=(p.to-p.o)*k;p.fs+=(p.tfs-p.fs)*k;
+  const f=n.id===cur?0:2,fx=p.x+Math.sin(t*.0008+p.ph)*f,fy=p.y+Math.cos(t*.001+p.ph)*f;p.fx=fx;p.fy=fy;
+  const col=n.id===cur?'#808080':p.ring===1?'#808080':'#b3b3b3';
+  p.tx.setAttribute('font-size',p.fs.toFixed(1));p.tx.setAttribute('fill',col);p.g.style.color=n.id===cur?'#808080':'#b3b3b3';
+  const w=tw(p.tx),ms=p.fs*.45,x0=fx-(w+ms+7)/2;
+  p.m.setAttribute('transform',`translate(${x0.toFixed(1)} ${(fy-ms/2).toFixed(1)}) scale(${(ms/10).toFixed(3)})`);
+  p.tx.setAttribute('x',(x0+ms+7).toFixed(1));p.tx.setAttribute('y',fy.toFixed(1));
+  p.g.setAttribute('opacity',p.o.toFixed(3));p.g.style.pointerEvents=p.to>0?'auto':'none'});
+ NL.forEach(l=>{const a=NP[l.e[0]],b=NP[l.e[1]];l.o+=(l.to-l.o)*k;l.lo+=(l.tlo-l.lo)*k;
+  const dx=b.fx-a.fx,dy=b.fy-a.fy,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d,g=22;
+  l.ln.setAttribute('x1',a.fx+ux*g);l.ln.setAttribute('y1',a.fy+uy*g*.6);l.ln.setAttribute('x2',b.fx-ux*g);l.ln.setAttribute('y2',b.fy-uy*g*.6);l.ln.setAttribute('opacity',l.o.toFixed(3));
+  l.lb.setAttribute('x',((a.fx+b.fx)/2).toFixed(1));l.lb.setAttribute('y',((a.fy+b.fy)/2).toFixed(1));l.lb.setAttribute('opacity',l.lo.toFixed(3))});
+ requestAnimationFrame(netFrame);
+}
+requestAnimationFrame(netFrame);
+new ResizeObserver(()=>drawNet()).observe(nsvg);
+const rows=Object.fromEntries([...list.querySelectorAll('.row')].map(r=>[r.dataset.id,r]));
+let cur=null;
+function sel(id,scroll){
+ cur=cur===id&&!scroll?null:id;
+ list.classList.toggle('has',!!cur);document.getElementById('concepts').classList.toggle('split',!!cur);document.body.classList.toggle('split-on',!!cur);drawNet();
+ const rel=new Map();if(cur)nb(cur).forEach(e=>rel.set(other(e,cur),e[0]===cur?`${e[2]} →`:`← ${e[2]}`));
+ for(const [k,r] of Object.entries(rows)){const on=k===cur;r.classList.toggle('on',on);r.classList.toggle('near',rel.has(k));
+  r.querySelector('.ln').setAttribute('aria-expanded',on);const t=rel.get(k)||'';r.querySelector('.rel').textContent=t;r.querySelector('.src').dataset.rel=t}
+ try{history.replaceState(null,'',cur?'#'+cur:location.pathname)}catch(e){}
+ if(scroll&&cur)rows[cur].scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+list.addEventListener('click',e=>{const r=e.target.closest('.row');if(r&&e.target.closest('.ln'))sel(r.dataset.id)});
+const views={concepts:document.getElementById('concepts'),ms:document.getElementById('ms'),refs:document.getElementById('refs')};
+const title=document.getElementById('title');const TT={concepts:'개념 연대기',ms:'원고',refs:'참고문헌'};
+function show(v){window.__page=v;setTile();document.body.classList.remove('th-concepts','th-ms','th-refs');document.body.classList.add('th-'+v);for(const k in views)views[k].classList.toggle('on',k===v);title.textContent=TT[v];document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('cur',b.dataset.v===v));if(v!=='concepts'){document.getElementById('concepts').classList.remove('split');document.body.classList.remove('split-on')}else if(cur){document.getElementById('concepts').classList.add('split');document.body.classList.add('split-on')}window.scrollTo(0,0)}
+document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v==='concepts'?'list':b.dataset.v)));
+document.querySelectorAll('#ms .k').forEach(s=>{s.setAttribute('role','button');const jump=()=>go(s.dataset.k);s.addEventListener('click',jump);s.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();jump()}})});
+
+
+/* references */
+const RF=new Map();N.forEach(n=>(n.ref||[]).forEach(r=>{if(!RF.has(r))RF.set(r,[]);RF.get(r).push(n.id)}));
+const short=r=>{const y=(r.match(/\((\d{4})\)/)||[])[1]||'';const a=r.split(/[,(]/)[0].trim();return `${a}${/&/.test(r.split('(')[0])?' et al.':''} (${y})`};
+const title_=r=>{const s=r.replace(/^.*?\(\d{4}\)\.\s*/,'');return s.split(/\.\s/)[0].replace(/[『』]/g,'').replace(/\.$/,'')};
+const rlist=document.getElementById('rlist');
+const RS=[...RF.entries()].sort((a,b)=>(a[0].match(/\((\d{4})/)||[])[1]-(b[0].match(/\((\d{4})/)||[])[1]);
+rlist.innerHTML=RS.map(([r,ids],i)=>`<div class="row" data-r="${i}"><button class="ln" type="button" aria-expanded="false" style="width:100%"><span class="nm">${esc(short(r))}</span><span class="ru"><span class="rel"></span></span><span class="src">${esc(title_(r))}</span></button><div class="dt"><div><p>${esc(r)}</p><div class="cx">${ids.map(id=>`<button type="button" data-k="${id}">${esc(by[id].l)} →</button>`).join('')}</div></div></div></div>`).join('');
+rlist.addEventListener('click',e=>{const k=e.target.closest('.cx button');if(k){go(k.dataset.k);return}const r=e.target.closest('.row');if(!r||!e.target.closest('.ln'))return;const on=!r.classList.contains('on');rlist.querySelectorAll('.row').forEach(x=>{x.classList.toggle('on',x===r&&on);x.querySelector('.ln').setAttribute('aria-expanded',x===r&&on)});rlist.classList.toggle('has',on)});
+
+function go(where){
+ const S=document.getElementById('scene');
+ if(where==='scene'){if(typeof E3!=='undefined'&&E3.clearScratch)E3.clearScratch();S.classList.remove('off');try{history.replaceState(null,'',location.pathname)}catch(e){}return}
+ S.classList.add('off');
+ if(where==='ms'||where==='refs'){show(where);try{history.replaceState(null,'','#'+where)}catch(e){}return}
+ show('concepts');if(by[where]){cur=null;sel(where,true)}else{try{history.replaceState(null,'','#list')}catch(e){}}
+}
+document.getElementById('home').addEventListener('click',()=>go('scene'));
+function setTile(){const el=document.getElementById('tile');if(!el)return;const i={concepts:0,ms:1,refs:2}[window.__page];if(i==null)return;el.style.backgroundImage=(window.E3T&&window.E3T[i])?`url(${window.E3T[i]})`:'';}
+/* home: plaster emboss — after design.how/vault/emboss (MIT) */
+const scene=document.getElementById('scene'),emb=document.getElementById('emb');
+const PX=[[.02,.333],[.347,.653],[.667,.98]],PY0=.16,PY1=.84;
+const SHEET='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M18 6 H56 V34 H82 V94 H18 Z"/><path d="M62 6 L82 26 V28 H62 Z"/></svg>';
+const ST=[{w:'terms',depth:1.3,hi:.42,sh:.46,contrast:.17,bright:1.72,tint:[.9,.9,.93],off:[.5,.55],sc:1.1},
+{w:'',svg:SHEET,depth:1.15,hi:.3,sh:.36,contrast:.15,bright:2.15,tint:[.5,.72,.24],off:[.45,.3],sc:1.1},
+{w:'refs',depth:1.15,hi:.3,sh:.36,contrast:.25,bright:2.25,tint:[.55,.5,1],off:[.25,.6],sc:.9}];
+const VS=`attribute vec2 aP;attribute vec2 aU;varying vec2 vUV;void main(){vUV=aU;gl_Position=vec4(aP,0.,1.);}`;
+const FS=`precision highp float;varying vec2 vUV;uniform sampler2D uField,uPlaster,uGrunge,uScratch;uniform float uGrungeAmt,uLightZ,uHover,uAspect;uniform vec2 uTexel,uLight,uWash,uTexOff0,uTexOff1,uTexOff2;uniform vec3 uDepth,uHi,uSh,uContrast,uBright,uTint0,uTint1,uTint2,uTexScale;
+const vec2 P0=vec2(.02,.333);const vec2 P1=vec2(.347,.653);const vec2 P2=vec2(.667,.98);const float PY0=.16;const float PY1=.84;const float RADIUS=.02;
+float hAt(vec2 uv){return texture2D(uField,uv).g+texture2D(uScratch,uv).g*.6;}
+int panelOf(float x){if(x>=P0.x&&x<=P0.y)return 0;if(x>=P1.x&&x<=P1.y)return 1;if(x>=P2.x&&x<=P2.y)return 2;return -1;}
+void main(){vec2 uv=vUV;vec3 white=vec3(1.);int panel=panelOf(uv.x);float inY=step(PY0,uv.y)*step(uv.y,PY1);
+if(panel<0||inY<.5){gl_FragColor=vec4(white,1.);return;}
+vec2 col2=panel==0?P0:(panel==1?P1:P2);vec3 tint=panel==0?uTint0:(panel==1?uTint1:uTint2);
+float depth=panel==0?uDepth.x:(panel==1?uDepth.y:uDepth.z);float hiA=panel==0?uHi.x:(panel==1?uHi.y:uHi.z);float shA=panel==0?uSh.x:(panel==1?uSh.y:uSh.z);
+float contrast=panel==0?uContrast.x:(panel==1?uContrast.y:uContrast.z);float bright=panel==0?uBright.x:(panel==1?uBright.y:uBright.z);float ts=panel==0?uTexScale.x:(panel==1?uTexScale.y:uTexScale.z);vec2 to=panel==0?uTexOff0:(panel==1?uTexOff1:uTexOff2);
+float ex=min(uv.x-col2.x,col2.y-uv.x);float ey=min(uv.y-PY0,PY1-uv.y);float edge=smoothstep(0.,RADIUS,min(ex,ey));
+float hL=hAt(uv-vec2(uTexel.x,0.));float hR=hAt(uv+vec2(uTexel.x,0.));float hD=hAt(uv-vec2(0.,uTexel.y));float hU=hAt(uv+vec2(0.,uTexel.y));float crisp=texture2D(uField,uv).r;
+vec2 slope=-vec2(hR-hL,hU-hD)*depth*16.;vec3 N=normalize(vec3(-slope.x,-slope.y,1.));float bevel=clamp(length(slope),0.,1.);
+vec3 L=normalize(vec3(uLight,uLightZ));float diff=dot(N,L);float hi=pow(max(diff,0.),1.2)*bevel;float sh=max(-diff,0.)*bevel;
+float zoom=max(1.,ts);vec2 span=vec2(1./zoom);vec2 origin=clamp(to,0.,1.)*(1.-span);float p=texture2D(uPlaster,origin+uv*span).r;p=clamp((p-.5)*contrast+.5,0.,1.);vec3 base=tint*p*bright;
+float face=smoothstep(.4,.62,crisp);base*=mix(1.,.86,face);float scr=texture2D(uScratch,uv).r;base=mix(base,base*1.08+.05,scr*.55);vec3 c=base+hi*hiA-sh*shA;
+if(uHover>float(panel)-.5&&uHover<float(panel)+.5){vec2 tp=uv*vec2(uAspect,1.);float d=distance(tp,uWash*vec2(uAspect,1.));c+=(.5-clamp(d*.9,0.,1.))*.1;}
+float gr=texture2D(uGrunge,uv).r;vec3 ov=mix(2.*c*gr,1.-2.*(1.-c)*(1.-gr),step(.5,c));c=clamp(mix(c,ov,uGrungeAmt),0.,1.);
+gl_FragColor=vec4(mix(white,c,edge),1.);}`;
+const KRF=FONT;
+function noiseTex(N,kind){const c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');const img=x.createImageData(N,N),d=img.data;
+ const rnd=(()=>{let s=kind==='p'?1337:7331;return()=>{s=(s*16807)%2147483647;return s/2147483647}})();
+ const oct=[];for(let o=0;o<5;o++){const g=4<<o,a=[];for(let i=0;i<(g+1)*(g+1);i++)a.push(rnd());oct.push([g,a])}
+ const sm=t=>t*t*(3-2*t);
+ for(let y=0;y<N;y++)for(let X=0;X<N;X++){let v=0,amp=.5,tot=0;for(const [g,a] of oct){const fx=X/N*g,fy=y/N*g,ix=fx|0,iy=fy|0,tx=sm(fx-ix),ty=sm(fy-iy),A=a[iy*(g+1)+ix],B=a[iy*(g+1)+ix+1],C=a[(iy+1)*(g+1)+ix],D=a[(iy+1)*(g+1)+ix+1];v+=amp*((A*(1-tx)+B*tx)*(1-ty)+(C*(1-tx)+D*tx)*ty);tot+=amp;amp*=.55}
+  v=v/tot;const sp=(rnd()-.5)*(kind==='p'?.95:.12);const k=Math.max(0,Math.min(255,((kind==='p'?(v-.5)*.5+.5:.5+(v-.5)*.35)+sp)*255));const i=(y*N+X)*4;d[i]=d[i+1]=d[i+2]=k;d[i+3]=255}
+ x.putImageData(img,0,0);
+ if(kind!=='p'){x.lineCap='round';for(let i=0;i<260;i++){const px=rnd()*N,py=rnd()*N,a=rnd()*Math.PI,l=6+rnd()*40;x.strokeStyle=rnd()<.5?`rgba(255,255,255,${.15+rnd()*.25})`:`rgba(0,0,0,${.1+rnd()*.2})`;x.lineWidth=.4+rnd()*.7;x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px+Math.cos(a)*l/2+(rnd()-.5)*6,py+Math.sin(a)*l/2+(rnd()-.5)*6,px+Math.cos(a)*l,py+Math.sin(a)*l);x.stroke()}}
+ return c}
+const E3={ok:false,wx:.5,wy:.5,twx:.5,twy:.5,hover:-1,raf:0};
+(function initEmb(){
+ const cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');emb.prepend(cv);
+ const gl=cv.getContext('webgl',{alpha:false,antialias:false});if(!gl){emb.classList.add('nogl');return}
+ const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o};
+ let prog;try{prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog)}catch(e){emb.classList.add('nogl');return}
+ gl.useProgram(prog);const U={};['uScratch','uField','uPlaster','uGrunge','uGrungeAmt','uLightZ','uHover','uAspect','uTexel','uLight','uWash','uTexOff0','uTexOff1','uTexOff2','uDepth','uHi','uSh','uContrast','uBright','uTint0','uTint1','uTint2','uTexScale'].forEach(u=>U[u]=gl.getUniformLocation(prog,u));
+ const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,0,0,1,-1,1,0,-1,1,0,1,1,1,1,1]),gl.STATIC_DRAW);
+ const aP=gl.getAttribLocation(prog,'aP'),aU=gl.getAttribLocation(prog,'aU');gl.enableVertexAttribArray(aP);gl.vertexAttribPointer(aP,2,gl.FLOAT,false,16,0);gl.enableVertexAttribArray(aU);gl.vertexAttribPointer(aU,2,gl.FLOAT,false,16,8);
+ const mkTex=(src,unit)=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(w=>gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);return t};
+ mkTex(noiseTex(1024,'p'),1);mkTex(noiseTex(512,'g'),2);
+ const sCv=document.createElement('canvas');sCv.width=sCv.height=2;const sx=sCv.getContext('2d');const sTex=mkTex(sCv,3);let sDirty=false;
+ let field=null,W=0,H=0,fw=1,fh=1,built='';
+ let shapeImg=null;const shapeReady=new Promise(res=>{const im=new Image();im.onload=()=>{shapeImg=im;res()};im.onerror=res;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(SHEET.replace('<svg ','<svg width="400" height="400" fill="#fff" '))});
+ function buildField(){const r=emb.getBoundingClientRect();const dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;const cw=Math.max(1,Math.round(W*dpr)),ch=Math.max(1,Math.round(H*dpr));
+  if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch;gl.viewport(0,0,cw,ch)}
+  const mw=Math.max(2,Math.min(1500,cw)),mh=Math.max(2,Math.round(mw*H/Math.max(1,W)));const key=mw+'x'+mh;if(key===built)return;built=key;
+  const mk=()=>{const c=document.createElement('canvas');c.width=mw;c.height=mh;return c};const crisp=mk(),soft=mk(),scr=mk(),bl=mk();const cx=crisp.getContext('2d'),sx2=soft.getContext('2d'),sc=scr.getContext('2d'),bx=bl.getContext('2d');
+  cx.globalCompositeOperation=sx2.globalCompositeOperation='lighten';
+  let fs=mh*.2;sc.font=`500 ${fs}px ${KRF}`;ST.forEach((s,i)=>{if(!s.w)return;const pw=(PX[i][1]-PX[i][0])*mw*.66,ww=sc.measureText(s.w).width;if(ww>pw)fs*=pw/ww;sc.font=`500 ${fs}px ${KRF}`});
+  ST.forEach((s,i)=>{sc.clearRect(0,0,mw,mh);const cxp=(PX[i][0]+PX[i][1])/2*mw;if(s.svg){if(shapeImg){const sz=mh*.4;sc.drawImage(shapeImg,cxp-sz/2,mh*.5-sz/2,sz,sz)}}else{sc.font=`500 ${fs}px ${KRF}`;sc.letterSpacing='-0.03em';sc.fillStyle='#fff';sc.textAlign='left';sc.textBaseline='alphabetic';const m=sc.measureText(s.w),iw=m.actualBoundingBoxRight+m.actualBoundingBoxLeft,ih=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;sc.fillText(s.w,cxp-iw/2+m.actualBoundingBoxLeft,mh*.5-ih/2+m.actualBoundingBoxAscent)}
+   cx.drawImage(scr,0,0);bx.clearRect(0,0,mw,mh);bx.filter=`blur(${Math.max(1,mh*.0028).toFixed(2)}px)`;bx.drawImage(scr,0,0);bx.filter='none';sx2.drawImage(bl,0,0)});
+  const out=mk(),ox=out.getContext('2d'),cd=cx.getImageData(0,0,mw,mh).data,sd=sx2.getImageData(0,0,mw,mh).data,pk=ox.createImageData(mw,mh),p=pk.data;
+  for(let i=0;i<p.length;i+=4){p[i]=cd[i+3];p[i+1]=sd[i+3];p[i+2]=0;p[i+3]=255}ox.putImageData(pk,0,0);
+  if(!field)field=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,field);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,out);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+  [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(w=>gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);fw=mw;fh=mh;
+  if(sCv.width!==mw||sCv.height!==mh){const old=document.createElement('canvas');old.width=sCv.width;old.height=sCv.height;old.getContext('2d').drawImage(sCv,0,0);sCv.width=mw;sCv.height=mh;sx.fillStyle='#000';sx.fillRect(0,0,mw,mh);if(old.width>2)sx.drawImage(old,0,0,mw,mh);sDirty=true}}
+ function lightAngle(){const d=new Date(),h=d.getHours()+d.getMinutes()/60;if(h<6||h>=20)return 73;return 160-(h-6)/14*140}
+ function render(){if(!field)return;gl.useProgram(prog);
+  gl.uniform1i(U.uField,0);gl.uniform1i(U.uPlaster,1);gl.uniform1i(U.uGrunge,2);gl.uniform1i(U.uScratch,3);if(sDirty){gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,sTex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,sCv);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);sDirty=false}gl.uniform1f(U.uGrungeAmt,.38);gl.uniform2f(U.uTexel,1/fw,1/fh);
+  const a=lightAngle()*Math.PI/180;gl.uniform2f(U.uLight,Math.cos(a),Math.sin(a));gl.uniform1f(U.uLightZ,.5);gl.uniform2f(U.uWash,E3.wx,E3.wy);gl.uniform1f(U.uHover,E3.hover);
+  const g=k=>ST.map(s=>s[k]);gl.uniform3fv(U.uDepth,g('depth'));gl.uniform3fv(U.uHi,g('hi'));gl.uniform3fv(U.uSh,g('sh'));gl.uniform3fv(U.uContrast,g('contrast'));gl.uniform3fv(U.uBright,g('bright'));
+  gl.uniform3fv(U.uTint0,ST[0].tint);gl.uniform3fv(U.uTint1,ST[1].tint);gl.uniform3fv(U.uTint2,ST[2].tint);gl.uniform3fv(U.uTexScale,g('sc'));gl.uniform2fv(U.uTexOff0,ST[0].off);gl.uniform2fv(U.uTexOff1,ST[1].off);gl.uniform2fv(U.uTexOff2,ST[2].off);gl.uniform1f(U.uAspect,W/Math.max(1,H));
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);cv.style.opacity='1'}
+ function loop(){E3.raf=0;E3.wx+=(E3.twx-E3.wx)*.12;E3.wy+=(E3.twy-E3.wy)*.12;render();if(Math.abs(E3.wx-E3.twx)>.001||Math.abs(E3.wy-E3.twy)>.001)E3.raf=requestAnimationFrame(loop)}
+ E3.scratch=(ax,ay,bx,by)=>{const W2=sCv.width,H2=sCv.height;if(W2<3)return;let pi=-1;PX.forEach((p,i)=>{if(bx>=p[0]&&bx<=p[1]&&by>=PY0&&by<=PY1)pi=i});if(pi<0)return;
+  const p=PX[pi];sx.save();sx.beginPath();sx.rect(p[0]*W2,(1-PY1)*H2,(p[1]-p[0])*W2,(PY1-PY0)*H2);sx.clip();
+  const x1=ax*W2,y1=(1-ay)*H2,x2=bx*W2,y2=(1-by)*H2,d=Math.hypot(x2-x1,y2-y1);if(d<1.5||d>W2*.2){sx.restore();return}
+  if(Math.random()<.28){sx.restore();return}const n=Math.random()<.3?2:1;for(let k=0;k<n;k++){const off=(k?(Math.random()*2-1)*3.2:0),nx=-(y2-y1)/d*off,ny=(x2-x1)/d*off,jx=(Math.random()-.5)*d*.6,jy=(Math.random()-.5)*d*.6,lw=(.35+Math.random()*.7)*W2/1500*2;
+   sx.lineCap='round';sx.strokeStyle=`rgba(255,255,255,${.12+Math.random()*.1})`;sx.lineWidth=lw*3.2;sx.beginPath();sx.moveTo(x1+nx,y1+ny);sx.quadraticCurveTo((x1+x2)/2+jx+nx,(y1+y2)/2+jy+ny,x2+nx,y2+ny);sx.stroke();
+   sx.strokeStyle=`rgba(255,255,255,${.35+Math.random()*.45})`;sx.lineWidth=lw;sx.stroke()}
+  sx.restore();sDirty=true;E3.wake()};
+ E3.clearScratch=()=>{if(sCv.width<3)return;sx.fillStyle='#000';sx.fillRect(0,0,sCv.width,sCv.height);sDirty=true;render()};
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)E3.clearScratch()});
+ E3.wake=()=>{if(!E3.raf)E3.raf=requestAnimationFrame(loop)};
+ E3.rebuild=()=>{buildField();render();if(!E3.tiles){try{const cw=cv.width,ch=cv.height;E3.tiles=PX.map(p=>{const s=document.createElement('canvas');s.width=s.height=160;const x0=p[0]*cw,w=(p[1]-p[0])*cw,y0=(1-PY1)*ch,h=(PY1-PY0)*ch;s.getContext('2d').drawImage(cv,x0+w*.06,y0+h*.06,w*.88,h*.88,0,0,160,160);return s.toDataURL()});window.E3T=E3.tiles;setTile()}catch(e){}}};
+ const ready=document.fonts&&document.fonts.load?Promise.all([document.fonts.load('500 1em "SD Gothic Neo1"'),document.fonts.load('500 1em "Apple SD Gothic Neo"')]).catch(()=>0):Promise.resolve();
+ Promise.all([ready,shapeReady]).then(()=>{built='';E3.rebuild();E3.ok=true});
+ let t=0;new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(()=>{if(E3.ok)E3.rebuild()},120)}).observe(emb);
+ setInterval(()=>{if(E3.ok&&!scene.classList.contains('off'))render()},60000);
+ cv.addEventListener('webglcontextlost',()=>{E3.ok=false});
+})();
+/* panels: hover, click, and drag-to-cover vinyl */
+const pbtn=[...emb.querySelectorAll('.pn')];const tc=document.getElementById('q'),TCN=['개념 연대기 ↗','원고 ↗','참고문헌 ↗'],HC=['#808080','#7ee000','#7a3dff'];
+const QS=['Why do things get covered again?','A second skin over what already works.','Is it a trace, or is it damage?','The same scratch, a different name.','Clinging keeps it new. Attachment keeps it.','Where does the attachment come from?'];
+const QC=['#ff2bd6','#00b8ff','#5fe000','#ff7a00','#8a3dff','#00d9a3'];
+let qi=0,hovering=false;const paint=(txt,col)=>{tc.textContent=txt;tc.style.color=col};paint(QS[0],QC[0]);
+setInterval(()=>{if(hovering||scene.classList.contains('off')||document.hidden)return;qi=(qi+1)%QS.length;tc.classList.add('swap');setTimeout(()=>{if(!hovering)paint(QS[qi],QC[qi]);tc.classList.remove('swap')},380)},3600);
+const setHover=i=>{E3.hover=i;pbtn.forEach((b,j)=>b.classList.toggle('hv',j===i));if(i>=0){hovering=true;tc.classList.remove('swap');paint(TCN[i],HC[i])}else if(hovering){hovering=false;paint(QS[qi],QC[qi])}if(E3.wake)E3.wake()};
+let dr=null,dragged=false;
+let lastP=null;emb.addEventListener('pointerleave',()=>{lastP=null});emb.addEventListener('pointermove',e=>{const r=emb.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width,ny=1-(e.clientY-r.top)/r.height;if(!dr&&E3.scratch&&!matchMedia('(prefers-reduced-motion: reduce)').matches){if(lastP)E3.scratch(lastP[0],lastP[1],nx,ny);lastP=[nx,ny]}E3.twx=nx;E3.twy=ny;let h=-1;if(ny>=PY0&&ny<=PY1)PX.forEach((p,i)=>{if(nx>=p[0]&&nx<=p[1])h=i});setHover(h)});
+emb.addEventListener('pointerleave',()=>setHover(-1));
+scene.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('a,.hud'))return;dr={x:e.clientX,y:e.clientY,v:null,w:0,h:0};dragged=false});
+scene.addEventListener('pointermove',e=>{if(!dr)return;const w=Math.abs(e.clientX-dr.x),h=Math.abs(e.clientY-dr.y);
+ if(!dr.v){if(w<6&&h<6)return;dr.v=document.createElement('i');dr.v.className='vinyl drawing';scene.appendChild(dr.v);dragged=true;try{scene.setPointerCapture(e.pointerId)}catch(_){}}
+ Object.assign(dr.v.style,{left:Math.min(dr.x,e.clientX)+'px',top:Math.min(dr.y,e.clientY)+'px',width:w+'px',height:h+'px'});dr.w=w;dr.h=h});
+const endDrag=()=>{if(!dr)return;const v=dr.v;if(v){if(dr.w<14||dr.h<14)v.remove();else{v.classList.remove('drawing');v.classList.add('set');v.style.borderRadius=Math.min(10,Math.min(dr.w,dr.h)/5)+'px';setTimeout(()=>v.remove(),4900)}}dr=null};
+scene.addEventListener('pointerup',endDrag);scene.addEventListener('pointercancel',endDrag);
+pbtn.forEach(b=>b.addEventListener('click',e=>{if(dragged){e.preventDefault();dragged=false;return}go(b.dataset.go)}));
+const clock=document.getElementById('clock');const tick=()=>{clock.textContent=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit'}).toLowerCase()};tick();setInterval(tick,1000);
+const h=(location.hash||'').slice(1);if(by[h])go(h);else if(h==='ms'||h==='refs'||h==='list')go(h);
+}
+</script>
+</body>
+</html>
