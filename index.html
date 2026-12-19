@@ -35,7 +35,7 @@ header button:hover{color:var(--ink)}
 #net .nd{cursor:pointer}#net .nd text{transition:fill .25s}#net .nd:hover text{fill:var(--ink)}
 #net .nd:focus{outline:none}#net .nd:focus-visible text{text-decoration:underline}
 body.split-on footer{padding-right:calc(100vw - min(580px,100vw) - 2*max(28px,5vw));transition:padding .8s}
-@media(max-width:980px){#concepts.split #list{margin-left:calc(50% - min(290px,50vw - 20px))}#net{display:none}}
+@media(max-width:980px){#concepts.split #list{margin-left:calc(50% - min(290px,50vw - 20px))}#concepts.on{display:flex;flex-direction:column}#net{order:-1;position:sticky;top:0;right:auto;bottom:auto;z-index:5;width:100%;height:0;margin-top:-40px;background:var(--bg);transform:none;overflow:hidden;transition:height .5s cubic-bezier(.22,.7,.18,1),opacity .4s}#concepts.split #net{height:min(320px,42vh);margin-bottom:12px;border-bottom:.5px solid var(--dim)}body.split-on footer{padding-right:0}}
 .view.on{display:block;animation:in .5s ease both}
 @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
@@ -92,7 +92,8 @@ body.split-on footer{padding-right:calc(100vw - min(580px,100vw) - 2*max(28px,5v
 #emb.nogl .pn{background:#f3f1ec}
 #scene .hud{position:absolute;font-size:12px;color:var(--g2);display:flex;gap:8px;align-items:center}
 #scene .hud.tl{left:24px;top:20px}#scene .hud.tc{left:50%;top:20px;transform:translateX(-50%);color:var(--ink)}#scene .hud.br{right:24px;bottom:22px;color:var(--g2);font-variant-numeric:tabular-nums}
-@media(max-width:640px){#scene .hud.tc{display:none}}
+@media(max-width:640px){#scene .hud.tc{top:52px;width:calc(100vw - 48px);justify-content:center;text-align:center;line-height:1.4}}
+#emb{touch-action:none}
 .vinyl{position:absolute;z-index:6;pointer-events:none;border-radius:7px;background:linear-gradient(118deg,rgba(255,255,255,0) 18%,rgba(255,255,255,.5) 30%,rgba(255,255,255,.07) 41%,rgba(255,255,255,0) 58%,rgba(255,255,255,.3) 71%,rgba(255,255,255,.04) 80%),rgba(232,240,245,.16);-webkit-backdrop-filter:blur(1.3px) saturate(1.15) brightness(1.05);backdrop-filter:blur(1.3px) saturate(1.15) brightness(1.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 0 22px rgba(255,255,255,.22),0 10px 22px -14px rgba(40,30,20,.5)}
 .vinyl::before{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(31deg,transparent 0 26px,rgba(255,255,255,.2) 27px,transparent 29px),repeating-linear-gradient(-58deg,transparent 0 41px,rgba(255,255,255,.14) 42px,transparent 44px);opacity:.35}
 .vinyl::after{content:"";position:absolute;right:0;bottom:0;width:min(18px,30%);height:min(18px,30%);border-radius:0 0 7px 0;background:linear-gradient(135deg,transparent 50%,rgba(255,255,255,.55) 50%);box-shadow:-1px -1px 3px rgba(0,0,0,.06)}
@@ -362,14 +363,14 @@ const QC=['#ff2bd6','#00b8ff','#5fe000','#ff7a00','#8a3dff','#00d9a3'];
 let qi=0,hovering=false;const paint=(txt,col)=>{tc.textContent=txt;tc.style.color=col};paint(QS[0],QC[0]);
 setInterval(()=>{if(hovering||scene.classList.contains('off')||document.hidden)return;qi=(qi+1)%QS.length;tc.classList.add('swap');setTimeout(()=>{if(!hovering)paint(QS[qi],QC[qi]);tc.classList.remove('swap')},380)},3600);
 const setHover=i=>{E3.hover=i;pbtn.forEach((b,j)=>b.classList.toggle('hv',j===i));if(i>=0){hovering=true;tc.classList.remove('swap');paint(TCN[i],HC[i])}else if(hovering){hovering=false;paint(QS[qi],QC[qi])}if(E3.wake)E3.wake()};
-let dr=null,dragged=false;
-let lastP=null;emb.addEventListener('pointerleave',()=>{lastP=null});emb.addEventListener('pointermove',e=>{const r=emb.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width,ny=1-(e.clientY-r.top)/r.height;if(!dr&&E3.scratch&&!matchMedia('(prefers-reduced-motion: reduce)').matches){if(lastP)E3.scratch(lastP[0],lastP[1],nx,ny);lastP=[nx,ny]}E3.twx=nx;E3.twy=ny;let h=-1;if(ny>=PY0&&ny<=PY1)PX.forEach((p,i)=>{if(nx>=p[0]&&nx<=p[1])h=i});setHover(h)});
+let dr=null,dragged=false,rub=null;const embPt=e=>{const r=emb.getBoundingClientRect();return[(e.clientX-r.left)/r.width,1-(e.clientY-r.top)/r.height]};
+let lastP=null;emb.addEventListener('pointerleave',()=>{lastP=null});emb.addEventListener('pointermove',e=>{if(e.pointerType&&e.pointerType!=='mouse')return;const r=emb.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width,ny=1-(e.clientY-r.top)/r.height;if(!dr&&E3.scratch&&!matchMedia('(prefers-reduced-motion: reduce)').matches){if(lastP)E3.scratch(lastP[0],lastP[1],nx,ny);lastP=[nx,ny]}E3.twx=nx;E3.twy=ny;let h=-1;if(ny>=PY0&&ny<=PY1)PX.forEach((p,i)=>{if(nx>=p[0]&&nx<=p[1])h=i});setHover(h)});
 emb.addEventListener('pointerleave',()=>setHover(-1));
-scene.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('a,.hud'))return;dr={x:e.clientX,y:e.clientY,v:null,w:0,h:0};dragged=false});
-scene.addEventListener('pointermove',e=>{if(!dr)return;const w=Math.abs(e.clientX-dr.x),h=Math.abs(e.clientY-dr.y);
+scene.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('a,.hud'))return;if(e.pointerType!=='mouse'&&e.target.closest('#emb')){rub={x:e.clientX,y:e.clientY,last:embPt(e)};dragged=false;return}dr={x:e.clientX,y:e.clientY,v:null,w:0,h:0};dragged=false});
+scene.addEventListener('pointermove',e=>{if(rub){const p=embPt(e);if(Math.hypot(e.clientX-rub.x,e.clientY-rub.y)>6)dragged=true;if(E3.scratch)E3.scratch(rub.last[0],rub.last[1],p[0],p[1]);rub.last=p;return}if(!dr)return;const w=Math.abs(e.clientX-dr.x),h=Math.abs(e.clientY-dr.y);
  if(!dr.v){if(w<6&&h<6)return;dr.v=document.createElement('i');dr.v.className='vinyl drawing';scene.appendChild(dr.v);dragged=true;try{scene.setPointerCapture(e.pointerId)}catch(_){}}
  Object.assign(dr.v.style,{left:Math.min(dr.x,e.clientX)+'px',top:Math.min(dr.y,e.clientY)+'px',width:w+'px',height:h+'px'});dr.w=w;dr.h=h});
-const endDrag=()=>{if(!dr)return;const v=dr.v;if(v){if(dr.w<14||dr.h<14)v.remove();else{v.classList.remove('drawing');v.classList.add('set');v.style.borderRadius=Math.min(10,Math.min(dr.w,dr.h)/5)+'px';setTimeout(()=>v.remove(),4900)}}dr=null};
+const endDrag=()=>{if(rub){rub=null;return}if(!dr)return;const v=dr.v;if(v){if(dr.w<14||dr.h<14)v.remove();else{v.classList.remove('drawing');v.classList.add('set');v.style.borderRadius=Math.min(10,Math.min(dr.w,dr.h)/5)+'px';setTimeout(()=>v.remove(),4900)}}dr=null};
 scene.addEventListener('pointerup',endDrag);scene.addEventListener('pointercancel',endDrag);
 pbtn.forEach(b=>b.addEventListener('click',e=>{if(dragged){e.preventDefault();dragged=false;return}go(b.dataset.go)}));
 const clock=document.getElementById('clock');const tick=()=>{clock.textContent=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit'}).toLowerCase()};tick();setInterval(tick,1000);
